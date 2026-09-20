@@ -61,7 +61,9 @@ data_dirs: dict[str, str] = {
     "2017": os.environ["TN_SKIMS_2017"],
     "2018": os.environ["TN_SKIMS_2018"],
     "2022": os.environ["TN_SKIMS_2022"],
+    "2022_TTto2L2Nu": os.environ["TN_SKIMS_2022_TTto2L2Nu"],
     "2022EE": os.environ["TN_SKIMS_2022EE"],
+    "2022EE_TTto2L2Nu": os.environ["TN_SKIMS_2022EE_TTto2L2Nu"],
     "2023": os.environ["TN_SKIMS_2023"],
     "2023BPix": os.environ["TN_SKIMS_2023BPix"],
     "2024": os.environ["TN_SKIMS_2024"]
@@ -108,40 +110,41 @@ def train(
     model_dir: str = model_dir,
     model_fallback_dir: str | None = model_fallback_dir,
     samples: list[Sample] = [
-        Sample("ggHH_kl_1_kt_1_c2_0_hbbhtt", year="2022EE", category="boosted", version="Prod_26_03", label=0, spin=0, mass=250.0),
-        Sample("DYto2L-2Jets_MLL-50_ext1", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("DYto2L-2Jets_MLL-50_0J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("DYto2L-2Jets_MLL-50_PTLL-40to100_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-40to100_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("DYto2L-2Jets_MLL-50_PTLL-100to200_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-100to200_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-200to400_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-200to400_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-400to600_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-400to600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-600_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("DYto2L-2Jets_MLL-50_PTLL-600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("TTto2L2Nu", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("TTtoLNu2Q", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("TTto4Q", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("WtoLNu-2Jets", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        # Sample("WtoLNu-2Jets_PTLNu-40to100_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("WtoLNu-2Jets_PTLNu-40to100_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("WtoLNu-2Jets_PTLNu-100to200_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("WtoLNu-2Jets_PTLNu-100to200_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("WtoLNu-2Jets_PTLNu-200to400_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("WtoLNu-2Jets_PTLNu-200to400_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        # Sample("WtoLNu-2Jets_PTLNu-400to600_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
-        Sample("WtoLNu-2Jets_PTLNu-400to600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("WtoLNu-2Jets_PTLNu-600_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
-        Sample("WtoLNu-2Jets_PTLNu-600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("ggHH_kl_1_kt_1_c2_0_hbbhtt", year="2022EE", category="boosted", version="Prod_26_03", label=0, spin=0, mass=250.0),
+    #     Sample("DYto2L-2Jets_MLL-50_ext1", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("DYto2L-2Jets_MLL-50_0J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("DYto2L-2Jets_MLL-50_PTLL-40to100_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-40to100_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("DYto2L-2Jets_MLL-50_PTLL-100to200_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-100to200_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-200to400_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-200to400_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-400to600_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-400to600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-600_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("DYto2L-2Jets_MLL-50_PTLL-600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("TTto2L2Nu", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("TTtoLNu2Q", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("TTto4Q", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("WtoLNu-2Jets", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     # Sample("WtoLNu-2Jets_PTLNu-40to100_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("WtoLNu-2Jets_PTLNu-40to100_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("WtoLNu-2Jets_PTLNu-100to200_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("WtoLNu-2Jets_PTLNu-100to200_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("WtoLNu-2Jets_PTLNu-200to400_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("WtoLNu-2Jets_PTLNu-200to400_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     # Sample("WtoLNu-2Jets_PTLNu-400to600_1J", year="2022EE", category="boosted_loose", version="miniProd_25_03", label=1),
+    #     Sample("WtoLNu-2Jets_PTLNu-400to600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("WtoLNu-2Jets_PTLNu-600_1J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
+    #     Sample("WtoLNu-2Jets_PTLNu-600_2J", year="2022EE", category="boosted", version="Prod_26_03", label=1),
     ],
     # names of classes
     class_names: dict[int, str] = {
         0: "HH",
-        1: "Bkg",
+        1: "TT",
+        2: "DY"
     },
     # additional columns to load
     extra_columns: list[str] = [
@@ -431,8 +434,18 @@ def train(
 
         # loop through samples
         for sample in samples:
+            data_dir = data_dirs[sample.year]
+            if sample.name=="TTto2L2Nu" and '2022' in sample.year:
+                print("LOOPING THROUGH TTto2L2Nu")
+                if sample.year == '2022':
+                    data_dir = data_dirs["2022_TTto2L2Nu"]
+                    print(data_dir)
+                elif sample.year =='2022EE':
+                    data_dir = data_dirs["2022EE_TTto2L2Nu"]
+                    print(data_dir)
+            
             rec = load_sample_root(
-                data_dirs[sample.year],
+                data_dir,
                 precounter_dirs[sample.year],
                 sample,
                 list(columns_to_read),
