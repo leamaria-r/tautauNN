@@ -832,7 +832,7 @@ cont_feature_sets = {
     "default_daurot_fatjet": (cont_features_daurot_fatjet := [
         "met_px", "met_py",
         "met_cov00", "met_cov01", "met_cov11",
-        "kl",
+       # "kl",
         *[
             f"dau{i}_{feat}"
             for i in [1, 2]

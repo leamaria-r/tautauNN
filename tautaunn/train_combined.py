@@ -353,7 +353,6 @@ def train(
     columns_to_read = set()
     for name in combined_cont_input_names + combined_cat_input_names:
         columns_to_read.add(name)
-    columns_to_read -= {"kl"}
     # column names in selections strings
     for selection_str in selections.values():
         columns_to_read |= set(re.findall(r"[a-zA-Z_][\w_]*", selection_str))
