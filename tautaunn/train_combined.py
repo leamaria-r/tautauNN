@@ -226,6 +226,8 @@ def train(
     fold_index: int = 0,
     # fraction of events to use for validation, relative to number of events in the training folds
     validation_fraction: float = 0.25,
+    # fraction of signal events to use in the training, for study purposes
+    signal_fraction: float = 1,
     # seed for random number generators, if None, uses fold_index + 1
     seed: int | None = None,
     # whether to skip shap plot production
@@ -408,6 +410,7 @@ def train(
             fold_index,
             validation_fraction,
             seed,
+            signal_fraction
         ]
         cache_hash = hashlib.sha256(str(cache_key).encode("utf-8")).hexdigest()[:10]
         cache_file = os.path.join(cache_dir, f"alldata_{cache_hash}.pkl")
@@ -498,6 +501,14 @@ def train(
                 replace=False,
             )
             train_indices = np.setdiff1d(all_train_indices, valid_indices)
+            if sample.label==0:
+                print("# TRAIN INDICES BEFORE:", int(len(train_indices)))
+                train_indices = np.random.choice(
+                    train_indices, 
+                    size=int(len(train_indices) * signal_fraction),
+                    replace=False,
+                    )
+                print("# TRAIN INDICES AFTER:", int(len(train_indices)))
 
             # fill dataset lists
             cont_inputs_train.append(cont_inputs[train_indices])
