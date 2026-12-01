@@ -294,7 +294,7 @@ class Sample:
     loss_weight: float = 1.0
     spin: int = -1
     mass: float = -1.0
-    kl: float = 1.0
+    kl: float = -999.
     category: str = ''
     version: str = ''
 
@@ -578,6 +578,7 @@ sample_sets = {
         # Sample("TTto2L2Nu", year="2022", category="res[1,2]b", version="Prod_26_03", label=1),
         # Sample("TTtoLNu2Q", year="2022", category="res[1,2]b", version="Prod_26_03", label=1),
         # Sample("TTto4Q", year="2022", category="res[1,2]b", version="Prod_26_03", label=1),
+        
         Sample("ggHH_kl_1_kt_1_c2_0_hbbhtt", year="2023", category="res[1,2]b", version="Prod_26_03", label=0, spin=0, mass=250.0, kl=1.),
         Sample("ggHH_kl_0_kt_1_c2_0_hbbhtt", year="2023", category="res[1,2]b", version="Prod_26_03", label=0, spin=0, mass=250.0, kl=0.),
         Sample("ggHH_kl_2p45_kt_1_c2_0_hbbhtt", year="2023", category="res[1,2]b", version="Prod_26_03", label=0, spin=0, mass=250.0, kl=2.45),
@@ -656,21 +657,21 @@ sample_sets = {
         Sample("DYto2Tau-2Jets_MLL-50_0J", year="2024", category="res[1,2]b", version="Prod_26_04", label=2),
         Sample("DYto2Tau-2Jets_MLL-50_1J", year="2024", category="res[1,2]b", version="Prod_26_04", label=2),
         Sample("DYto2Tau-2Jets_MLL-50_2J", year="2024", category="res[1,2]b", version="Prod_26_04", label=2),
-        Sample("TTto2L2Nu", year="2024", category="res[1,2]b", version="Prod_26_04", label=1),
+        #Sample("TTto2L2Nu", year="2024", category="res[1,2]b", version="Prod_26_04", label=1),
         Sample("TTtoLNu2Q", year="2024", category="res[1,2]b", version="Prod_26_04", label=1),
         Sample("TTto4Q", year="2024", category="res[1,2]b", version="Prod_26_04", label=1),
         #boosted
-        Sample("ggHH_kl_1_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=1),
-        Sample("ggHH_kl_0_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=0),
-        Sample("ggHH_kl_2p45_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=2.45),
-        Sample("ggHH_kl_5_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=5),
-        Sample("DYto2[E,M]*", year="2024", category="boosted", version="Prod_26_04", label=2),
-        Sample("DYto2Tau-2Jets_MLL-50_0J", year="2024", category="boosted", version="Prod_26_04", label=2),
-        Sample("DYto2Tau-2Jets_MLL-50_1J", year="2024", category="boosted", version="Prod_26_04", label=2),
-        Sample("DYto2Tau-2Jets_MLL-50_2J", year="2024", category="boosted", version="Prod_26_04", label=2),
-        Sample("TTto2L2Nu", year="2024", category="boosted", version="Prod_26_04", label=1),
-        Sample("TTtoLNu2Q", year="2024", category="boosted", version="Prod_26_04", label=1),
-        Sample("TTto4Q", year="2024", category="boosted", version="Prod_26_04", label=1),
+        # Sample("ggHH_kl_1_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=1),
+        # Sample("ggHH_kl_0_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=0),
+        # Sample("ggHH_kl_2p45_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=2.45),
+        # Sample("ggHH_kl_5_kt_1_c2_0_hbbhtt", year="2024", category="boosted", version="Prod_26_04", label=0, spin=0, mass=250.0, kl=5),
+        # Sample("DYto2[E,M]*", year="2024", category="boosted", version="Prod_26_04", label=2),
+        # Sample("DYto2Tau-2Jets_MLL-50_0J", year="2024", category="boosted", version="Prod_26_04", label=2),
+        # Sample("DYto2Tau-2Jets_MLL-50_1J", year="2024", category="boosted", version="Prod_26_04", label=2),
+        # Sample("DYto2Tau-2Jets_MLL-50_2J", year="2024", category="boosted", version="Prod_26_04", label=2),
+        # Sample("TTto2L2Nu", year="2024", category="boosted", version="Prod_26_04", label=1),
+        # Sample("TTtoLNu2Q", year="2024", category="boosted", version="Prod_26_04", label=1),
+        # Sample("TTto4Q", year="2024", category="boosted", version="Prod_26_04", label=1),
     ]
 }
 
@@ -844,6 +845,32 @@ cont_feature_sets = {
             for feat in [
                 "px", "py", "pz", "e",
                 "btagDeepFlavB", "PNetCvB", "PNetCvL",
+                "HHbtag",
+            ]
+        ],
+        *[
+            f"fatjet_masked_{feat}"
+            #f"fatjet_{feat}"
+            for feat in [
+                 "e", "px", "py", "pz",
+            ]
+        ],
+    ]),
+    "default_daurot_fatjet_2024": (cont_features_daurot_fatjet := [
+        "met_px", "met_py",
+        "met_cov00", "met_cov01", "met_cov11",
+       # "kl",
+        *[
+            f"dau{i}_{feat}"
+            for i in [1, 2]
+            for feat in ["px", "py", "pz", "e"]
+        ],
+        *[
+            f"bjet{i}_masked_{feat}"
+            for i in [1, 2]
+            for feat in [
+                "px", "py", "pz", "e",
+                "btagDeepFlavB", "UParTAK4CvB", "UParTAK4CvL",
                 "HHbtag",
             ]
         ],
@@ -1539,6 +1566,279 @@ dynamic_columns = {
     )
 }
 
+dynamic_columns_2024 = {
+    (rot_phi := "dau_phi"): (
+        ("dau1_pt", "dau1_phi", "dau2_pt", "dau2_phi"),
+        (lambda pt1, phi1, pt2, phi2: np.arctan2(
+            pt1 * np.sin(phi1) + pt2 * np.sin(phi2),
+            pt1 * np.cos(phi1) + pt2 * np.cos(phi2),
+        )),
+    ),
+    "htt_regr_dphi": (
+        ("Htt_regr_phi", rot_phi),
+        (lambda a, b: phi_mpi_to_pi(a - b)),
+    ),
+    "htt_regr_px": (
+        ("Htt_regr_pt", "htt_regr_dphi"),
+        (lambda a, b: a * np.cos(b)),
+    ),
+    "htt_regr_py": (
+        ("Htt_regr_pt", "htt_regr_dphi"),
+        (lambda a, b: a * np.sin(b)),
+    ),
+    "htt_regr_pz": (
+        ("Htt_regr_pt", "Htt_regr_eta"),
+        (lambda a, b: a * np.sinh(b)),
+    ),
+    "htt_regr_e": (
+        ("Htt_regr_pt", "Htt_regr_eta", "Htt_regr_phi", "Htt_regr_mass"),
+        (lambda a, b, c, d: calc_energy(a, b, c, d)),
+    ),
+    "htthbb_regr_dphi": (
+        ("htthbb_regr_phi", rot_phi),
+        (lambda a, b: phi_mpi_to_pi(a - b)),
+    ),
+    "bjet1_px": (
+        ("hasResolvedAK4", "bjet1_px_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet1_py": (
+        ("hasResolvedAK4", "bjet1_py_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet1_pz": (
+        ("hasResolvedAK4", "bjet1_pz_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet1_e": (
+        ("hasResolvedAK4", "bjet1_e_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet1_pnet_b": (
+        ("hasResolvedAK4", "bjet1_btag"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet1_pnet_CvsB": (
+        ("hasResolvedAK4", "bjet1_btagCvB"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet1_pnet_CvsL": (
+        ("hasResolvedAK4", "bjet1_btagCvL"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet1_HHbtag": (
+        ("hasResolvedAK4", "bjet1_hhbtag"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet2_px": (
+        ("hasResolvedAK4", "bjet2_px_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet2_py": (
+        ("hasResolvedAK4", "bjet2_py_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet2_pz": (
+        ("hasResolvedAK4", "bjet2_pz_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet2_e": (
+        ("hasResolvedAK4", "bjet2_e_nom"),
+        (lambda a, b: a * b),
+    ),
+    "bjet2_pnet_b": (
+        ("hasResolvedAK4", "bjet2_btag"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet2_pnet_CvsB": (
+        ("hasResolvedAK4", "bjet2_btagCvB"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet2_pnet_CvsL": (
+        ("hasResolvedAK4", "bjet2_btagCvL"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "bjet2_HHbtag": (
+        ("hasResolvedAK4", "bjet2_hhbtag"),
+        (lambda a, b: a * b + (-1) * (1 - a)),
+    ),
+    "hbb_px": (
+        ("hasResolvedAK4", "hbb_px_nom"),
+        (lambda a, b: a * b),
+    ),
+    "hbb_py": (
+        ("hasResolvedAK4", "hbb_py_nom"),
+        (lambda a, b: a * b),
+    ),
+    "hbb_pz": (
+        ("hasResolvedAK4", "hbb_pz_nom"),
+        (lambda a, b: a * b),
+    ),
+    "hbb_e": (
+        ("hasResolvedAK4", "hbb_e_nom"),
+        (lambda a, b: a * b),
+    ),
+    "htthbb_regr_px": (
+        ("hasResolvedAK4", "htt_regr_px", "hbb_px_nom"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "htthbb_regr_py": (
+        ("hasResolvedAK4", "htt_regr_py", "hbb_py_nom"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "htthbb_regr_pz": (
+        ("hasResolvedAK4", "htt_regr_pz", "hbb_pz_nom"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "htthbb_regr_e": (
+        ("hasResolvedAK4", "htt_regr_e", "hbb_e_nom"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "fatjet_e": (
+        ("hasBoostedAK8", "fatbjet_e_nom"),
+        (lambda a, b: a * b),
+    ),
+    "fatjet_px": (
+        ("hasBoostedAK8", "fatbjet_px_nom"),
+        (lambda a, b: a * b),
+    ),
+    "fatjet_py": (
+        ("hasBoostedAK8", "fatbjet_py_nom"),
+        (lambda a, b: a * b),
+    ),
+    "fatjet_pz": (
+        ("hasBoostedAK8", "fatbjet_pz_nom"),
+        (lambda a, b: a * b),
+    ),
+    "httfatjet_regr_pz": (
+        ("hasBoostedAK8", "htt_regr_pz", "fatjet_pz"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "httfatjet_regr_e": (
+        ("hasBoostedAK8", "htt_regr_e", "fatjet_e"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+     "httfatjet_regr_px": (
+        ("hasBoostedAK8","htt_regr_px", "fatjet_px"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "httfatjet_regr_py": (
+        ("hasBoostedAK8", "htt_regr_py", "fatjet_py"),
+        (lambda a, b, c: a * (b + c)),
+    ),
+    "M_chi": (
+        ("hasResolvedAK4", "HH_regr_mass", "Htt_regr_mass", "Hbb_mass_nom"),
+        (lambda d, a, b, c: d * (a - (b - 125.0) - (c - 125.0))),
+    ),
+    "etaprod_bb": (
+        ("hasResolvedAK4", "etaprod_bb_nom"),
+        (lambda a, b: a * b)
+    ),
+    "met_dphi": (
+        ("PuppiMET_phi", rot_phi),
+        (lambda a, b: phi_mpi_to_pi(a - b)),
+    ),
+    "met_px": (
+        ("PuppiMET_pt", "met_dphi"),
+        (lambda a, b: a * np.cos(b)),
+    ),
+    "met_py": (
+        ("PuppiMET_pt", "met_dphi"),
+        (lambda a, b: a * np.sin(b)),
+    ),
+    # "mask_fatbjet":(
+    #     ("fatbjet_pt_nom"),
+    #     (lambda a: a>0)
+    # ),
+    "fatjet_masked_e":(
+        ("fatjet_e", "fatbjet_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "fatjet_masked_px":(
+        ("fatjet_px", "fatbjet_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "fatjet_masked_py":(
+        ("fatjet_py", "fatbjet_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "fatjet_masked_pz":(
+        ("fatjet_pz", "fatbjet_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    # "mask_bjet1":(
+    #     ("bjet1_pt_nom"),
+    #     (lambda a: a>0)
+    # ),
+    "bjet1_masked_e":(
+        ("bjet1_e", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet1_masked_px":(
+        ("bjet1_px", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet1_masked_py":(
+        ("bjet1_py", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet1_masked_pz":(
+        ("bjet1_pz", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet1_masked_btagDeepFlavB":(
+        ("bjet1_btagDeepFlavB", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet1_masked_UParTAK4CvB": (
+        ("bjet1_UParTAK4CvB", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ), 
+    "bjet1_masked_UParTAK4CvL":(
+        ("bjet1_UParTAK4CvL", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet1_masked_HHbtag":(
+        ("bjet1_HHbtag", "bjet1_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    # "mask_bjet2":(
+    #     ("bjet2_pt_nom"),
+    #     (lambda a: a>0)
+    # ),
+    "bjet2_masked_e":(
+        ("bjet2_e", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet2_masked_px":(
+        ("bjet2_px", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet2_masked_py":(
+        ("bjet2_py", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet2_masked_pz":(
+        ("bjet2_pz", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet2_masked_btagDeepFlavB":(
+        ("bjet2_btagDeepFlavB", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet2_masked_UParTAK4CvB": (
+        ("bjet2_UParTAK4CvB", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ), 
+    "bjet2_masked_UParTAK4CvL":(
+        ("bjet2_UParTAK4CvL", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    ),
+    "bjet2_masked_HHbtag":(
+        ("bjet2_HHbtag", "bjet2_pt_nom"),
+        (lambda a, b: a * (b>0))
+    )
+}
 
 
 embedding_expected_inputs = {

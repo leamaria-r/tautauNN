@@ -31,7 +31,7 @@ from tautaunn.tf_util import (
 )
 from tautaunn.util import load_sample_root, calc_new_columns, create_model_name, transform_data_dir_cache, get_indices
 from tautaunn.config import (
-    Sample, activation_settings, dynamic_columns, embedding_expected_inputs, regression_sets, cont_feature_sets,
+    Sample, activation_settings, dynamic_columns, dynamic_columns_2024, embedding_expected_inputs, regression_sets, cont_feature_sets,
     cat_feature_sets, lbn_sets, sample_sets
 )
 from tautaunn.lbn import LBNLayer, LBNInputSelection
@@ -359,17 +359,31 @@ def train(
     # extra columns
     columns_to_read |= set(extra_columns)
     # expand dynamic columns, keeping track of those that are needed
-    all_dyn_names = set(dynamic_columns)
-    dyn_names = set()
-    while (to_expand := columns_to_read & all_dyn_names):
-        for name in to_expand:
-            columns_to_read |= set(dynamic_columns[name][0])
-        columns_to_read -= to_expand
-        dyn_names |= to_expand
+    if "2024" in years:
+        print("Using 2024 dynamic columns")
+        all_dyn_names = set(dynamic_columns_2024)
+        dyn_names = set()
+        while (to_expand := columns_to_read & all_dyn_names):
+            for name in to_expand:
+                columns_to_read |= set(dynamic_columns_2024[name][0])
+            columns_to_read -= to_expand
+            dyn_names |= to_expand
 
-    # order dynamic columns to be added
-    all_dyn_names = list(dynamic_columns)
-    dyn_names = sorted(dyn_names, key=all_dyn_names.index)
+        # order dynamic columns to be added
+        all_dyn_names = list(dynamic_columns_2024)
+        dyn_names = sorted(dyn_names, key=all_dyn_names.index)
+    else:
+        all_dyn_names = set(dynamic_columns)
+        dyn_names = set()
+        while (to_expand := columns_to_read & all_dyn_names):
+            for name in to_expand:
+                columns_to_read |= set(dynamic_columns[name][0])
+            columns_to_read -= to_expand
+            dyn_names |= to_expand
+
+        # order dynamic columns to be added
+        all_dyn_names = list(dynamic_columns)
+        dyn_names = sorted(dyn_names, key=all_dyn_names.index)
 
     # scan samples and their labels to construct relative weights such that each class starts with equal importance
     labels_to_samples: dict[int, list[str]] = defaultdict(list)
@@ -447,7 +461,10 @@ def train(
             n_events = len(rec)
 
             # add dynamic columns
-            rec = calc_new_columns(rec, {name: dynamic_columns[name] for name in dyn_names})
+            if sample.year=='2024':
+                rec = calc_new_columns(rec, {name: dynamic_columns_2024[name] for name in dyn_names})
+            else:
+                rec = calc_new_columns(rec, {name: dynamic_columns[name] for name in dyn_names})
 
             # prepare arrays
             cont_inputs = flatten_rec(rec[combined_cont_input_names], np.float32)
