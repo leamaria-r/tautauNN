@@ -656,6 +656,9 @@ def train(
                 # the spin is the last categorical feature
                 neg_spin = cat_inputs[:, -1] < 0
                 cat_inputs[:, -1][neg_spin] = np.random.choice(spins, size=neg_spin.sum())
+            if parametrize_kl:
+                neg_kl = cont_inputs[:,-1] < -100
+                cont_inputs[:, -1][neg_kl] = np.random.choice(kls, size=neg_kl.sum())
             return cont_inputs, cat_inputs, labels, weights
 
         # build datasets
