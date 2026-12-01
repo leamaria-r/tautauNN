@@ -83,7 +83,8 @@ def load_sample_root(data_dir, precounter_dir, sample, features, selections, max
         broken_files = []
         file_names = glob.glob(f"{data_dir}/{sample.directory_name}/cat_{sample.category}/{sample.version}/data_[0-9]*.root")
         if "2024" in precounter_dir:
-            precounters = glob.glob(f"{precounter_dir}/{sample.directory_name}/CentralNANOv15/data_[0-9]*.json")
+            # Use v1 for full dataset, v2 if splitting the dataset between 2024 and 2025
+            precounters = glob.glob(f"{precounter_dir}/{sample.directory_name}/CentralNANOv15_v1/data_[0-9]*.json")
         else:
             precounters = glob.glob(f"{precounter_dir}/{sample.directory_name}/HLepRare_skims_2025v1/data_[0-9]*.json")
         # load files in parallel
